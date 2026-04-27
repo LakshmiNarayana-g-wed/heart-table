@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Host+Grotesk:wght@300;400;500;600;700&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+/*
+ * Ceramic Hearth design system.
+ * Warm bone, clay, terracotta and stone tones.
+ * Newsreader (italic serif) for editorial titles, Host Grotesk for UI.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-bone: var(--bone);
+  --color-clay: var(--clay);
+  --color-terra: var(--terra);
+  --color-terra-soft: var(--terra-soft);
+  --color-stone: var(--stone);
+  --color-sage: var(--sage);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-warm: 0 20px 40px -15px oklch(0.3 0.03 40 / 0.18);
+  --shadow-soft: 0 8px 24px -8px oklch(0.3 0.03 40 / 0.12);
+  --shadow-cart: 0 24px 60px -12px oklch(0.25 0.04 40 / 0.35);
+
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Ceramic Hearth palette */
+  --bone: oklch(0.97 0.012 85);
+  --clay: oklch(0.89 0.028 65);
+  --terra: oklch(0.62 0.14 35);
+  --terra-soft: oklch(0.72 0.10 35);
+  --stone: oklch(0.27 0.015 60);
+  --sage: oklch(0.66 0.05 145);
+
+  --background: var(--bone);
+  --foreground: var(--stone);
+  --card: oklch(0.985 0.008 85);
+  --card-foreground: var(--stone);
+  --popover: oklch(0.985 0.008 85);
+  --popover-foreground: var(--stone);
+  --primary: var(--terra);
+  --primary-foreground: var(--bone);
+  --secondary: var(--clay);
+  --secondary-foreground: var(--stone);
+  --muted: oklch(0.93 0.018 75);
+  --muted-foreground: oklch(0.50 0.02 60);
+  --accent: var(--clay);
+  --accent-foreground: var(--stone);
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: var(--bone);
+  --border: oklch(0.88 0.022 70);
+  --input: oklch(0.92 0.018 75);
+  --ring: var(--terra);
+
+  --chart-1: var(--terra);
+  --chart-2: var(--sage);
+  --chart-3: var(--clay);
+  --chart-4: var(--stone);
+  --chart-5: var(--terra-soft);
+
+  --sidebar: var(--bone);
+  --sidebar-foreground: var(--stone);
+  --sidebar-primary: var(--terra);
+  --sidebar-primary-foreground: var(--bone);
+  --sidebar-accent: var(--clay);
+  --sidebar-accent-foreground: var(--stone);
+  --sidebar-border: oklch(0.88 0.022 70);
+  --sidebar-ring: var(--terra);
+}
+
+.dark {
+  --background: oklch(0.18 0.012 60);
+  --foreground: var(--bone);
+  --card: oklch(0.22 0.015 60);
+  --card-foreground: var(--bone);
+  --popover: oklch(0.22 0.015 60);
+  --popover-foreground: var(--bone);
+  --primary: var(--terra);
+  --primary-foreground: var(--bone);
+  --secondary: oklch(0.30 0.02 60);
+  --secondary-foreground: var(--bone);
+  --muted: oklch(0.26 0.015 60);
+  --muted-foreground: oklch(0.70 0.02 60);
+  --accent: oklch(0.30 0.02 60);
+  --accent-foreground: var(--bone);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: var(--bone);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--terra);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
